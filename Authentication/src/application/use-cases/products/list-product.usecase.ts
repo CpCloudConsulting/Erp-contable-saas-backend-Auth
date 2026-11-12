@@ -7,8 +7,8 @@ export class ListProductUseCase {
         private readonly productPort: ProductRepositoryPort,
     ) { }
 
-    async execute(): Promise<ProductResponse[]> {
-        const res = await this.productPort.list();
+    async execute(companyId: string, sedeId: string): Promise<ProductResponse[]> {
+        const res = await this.productPort.list(companyId, sedeId);
         return res;
     }
 

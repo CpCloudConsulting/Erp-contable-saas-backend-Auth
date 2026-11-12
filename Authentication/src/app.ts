@@ -5,6 +5,7 @@ import TenantRoutes from "./infrastructure/routes/tenant.routes";
 
 import { TenantMiddleware } from "./infrastructure/middleware/TenantMiddleware";
 import { ReleaseDbConnection } from "./infrastructure/middleware/releaseDbconnection";
+import { createAuthenticate } from "./infrastructure/middleware/auth.middleware";
 
 const app = express();
 
@@ -17,6 +18,8 @@ app.use((req, res, next) => {
 app.use("/tenant", TenantRoutes);
 app.use(TenantMiddleware);
 app.use(ReleaseDbConnection);
+app.use("/auth", TenantRoutes);
+app.use(createAuthenticate());
 app.use("", AuthRoutes);
 
 export default app;

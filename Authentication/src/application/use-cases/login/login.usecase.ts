@@ -23,18 +23,25 @@ export class LoginUseCase {
 
         if (!user) throw new Error("Usuario o contraseña incorrecto");
         if (!user.active) throw new Error("El usuario se encuentra inactivo");
+        
         const validPassword = await this.passwordPort.compare(data.password, user.password);
         if (!validPassword) throw new Error("Usuario o contraseña incorrectos");
-        const token = this.tokenPort.generate({
-            id: user.id,
-            name: user.name,
-            email: user.email,
-            roles: user.roles
-        });
+        
 
         const refreshToken = this.tokenPort.generateRefreshToken({ id: user.id, type: "refresh" });
         const companyId = await this.corePort.findCompanyId(schemaName);
+        const permissions = await this.userPort.permissionsByUserId(user.id, companyId!);
         
+        const token = this.tokenPort.generate({
+            id: user.id,
+            companyId: companyId!,
+            name: user.name,
+            email: user.email,
+            sedeId: user.sedeId,
+            roles: user.roles,
+            permissions
+        });
+
         return {
             accessToken: token,
             refreshToken,
@@ -45,7 +52,8 @@ export class LoginUseCase {
                 name: user.name,
                 email: user.email,
                 sedeId: user.sedeId,
-                roles: user.roles
+                roles: user.roles,
+                permissions
             }
         }
 

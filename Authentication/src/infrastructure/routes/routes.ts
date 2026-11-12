@@ -1,21 +1,24 @@
 import { Router } from "express";
 import { AuthController } from "../controllers/Controller";
+import { createAuthenticate } from "../middleware/auth.middleware";
+import { requirePermission } from "../middleware/permission.middleware";
 
 const router = Router();
 const controller = new AuthController();
+const authenticate = createAuthenticate();
 
-router.post("/auth/login", controller.doLogin.bind(controller));
-router.post("/user", controller.CreateUser.bind(controller));
-router.get("/clients", controller.ListClients.bind(controller));
-router.post("/clients", controller.CreateClient.bind(controller));
-router.post("/stylist", controller.CreateStylist.bind(controller));
-router.get("/stylist", controller.ListStylist.bind(controller));
-router.get("/stylist/:id", controller.StylistById.bind(controller));
-router.post("/services", controller.CreateServices.bind(controller));
-router.get("/services", controller.ListServices.bind(controller));
-router.post("/products", controller.CreateProducts.bind(controller));
-router.get("/products", controller.ListProducts.bind(controller));
-router.post("/sales", controller.CreateSale.bind(controller));
-router.get("/locations", controller.ListLocations.bind(controller));
+
+router.post("/user", authenticate, requirePermission("USERS_CREATE"),controller.CreateUser.bind(controller));
+router.get("/clients", authenticate, requirePermission("CLIENTS_READ"), controller.ListClients.bind(controller));
+router.post("/clients", authenticate, requirePermission("CLIENTS_CREATE"), controller.CreateClient.bind(controller));
+router.post("/stylist", authenticate, requirePermission("STYLISTS_CREATE"), controller.CreateStylist.bind(controller));
+router.get("/stylist", authenticate, requirePermission("STYLISTS_READ"), controller.ListStylist.bind(controller));
+router.get("/stylist/:id", authenticate, requirePermission("STYLISTS_READ"), controller.StylistById.bind(controller));
+router.post("/services", authenticate, requirePermission("SERVICES_CREATE"), controller.CreateServices.bind(controller));
+router.get("/services", authenticate, requirePermission("SERVICES_READ"), controller.ListServices.bind(controller));
+router.post("/products", authenticate, requirePermission("PRODUCTS_CREATE"), controller.CreateProducts.bind(controller));
+router.get("/products", authenticate, requirePermission("PRODUCTS_READ"), controller.ListProducts.bind(controller));
+router.post("/sales", authenticate, requirePermission("SALES_CREATE"), controller.CreateSale.bind(controller));
+router.get("/locations", authenticate, requirePermission("SALES_CREATE"), controller.ListLocations.bind(controller));
 
 export default router;

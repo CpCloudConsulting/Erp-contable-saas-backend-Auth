@@ -8,9 +8,10 @@ export class PostgresServiceRepository implements ServicesRepositoryPort {
     private readonly client: PoolClient
   ) { }
 
-  async list(): Promise<ServicesResponse[]> {
-    const query = 'SELECT * FROM services';
-    const result = await this.client.query(query);
+  async list(companyId: string, sedeId: string): Promise<ServicesResponse[]> {
+    const query = 'SELECT * FROM core.list_services_by_sede($1, $2)';
+    const result = await this.client.query(query, [companyId, sedeId,]);
+
     return result.rows.map((row) => ({
       id: row.id,
       name: row.name,
@@ -25,7 +26,7 @@ export class PostgresServiceRepository implements ServicesRepositoryPort {
 
   async create(service: ServicesRequest): Promise<boolean> {
     const query = 'SELECT core.create_services($1, $2, $3, $4, $5, $6, $7, $8, NULL) AS service_id';
-    const result = await this.client.query(query, [service.companyId, service.name, service.description, service.active, service.sedeId, service.price, service.durationMinutes,  service.commission]);
+    const result = await this.client.query(query, [service.companyId, service.name, service.description, service.active, service.sedeId, service.price, service.durationMinutes, service.commission]);
     return result.rows[0]?.service_id != null;
   }
 

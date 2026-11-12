@@ -1,4 +1,4 @@
-import { CreateUserEntity, UsersDTO, UsersResponse } from "../../domain/models/login.models";
+import { CreateUserEntity, GrantedPermissions, UsersDTO, UsersResponse } from "../../domain/models/login.models";
 import { UserRepositoryPort } from "../../domain/ports/user-repository.port";
 import { PoolClient } from "pg";
 
@@ -7,6 +7,18 @@ export class PostgresUserRepository implements UserRepositoryPort {
   constructor(
     private readonly client: PoolClient
   ) { }
+
+  async permissionsByUserId(userId: string, companyId: string): Promise<string[]> {
+    const query = 'SELECT * FROM core.get_user_permissions($1::uuid, $2::uuid)';
+    const result = await this.client.query(query, [userId, companyId]);
+    return result.rows.map((permission: GrantedPermissions) => permission.code);
+  }
+
+  async isUserActive(userId: string): Promise<boolean> {
+    const query = 'SELECT active FROM users WHERE id_user = $1';
+    const result = await this.client.query(query, [userId]);
+    return result.rows[0]?.active === true;
+  }
 
 
   async findByEmail(email: string): Promise<boolean> {

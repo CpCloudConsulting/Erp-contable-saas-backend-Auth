@@ -19,6 +19,7 @@ export interface Users {
   name: string;
   sedeId: string;
   roles: string[];
+  permissions: string[];
 }
 
 export interface UsersDTO {
@@ -63,7 +64,7 @@ export interface CreateUserEntity {
   password: string;
   active: boolean;
   name: string;
-  phone:string;
+  phone: string;
 }
 
 export interface RolesResponse {
@@ -75,4 +76,10 @@ export interface RolesResponse {
 export interface CreateRolesEntity {
   name: string;
   description: string;
+}
+
+export interface GrantedPermissions {
+  id: string;
+  code: string;
+  name: string;
 }

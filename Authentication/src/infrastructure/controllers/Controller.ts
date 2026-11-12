@@ -33,8 +33,18 @@ export class AuthController {
   }
 
   async ListStylist(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId y sedeId son obligatorios'
+      });
+    }
     const services = await Container.create(req.dbClient!);
-    const stylists = await services.listStylist.execute();
+    const stylists = await services.listStylist.execute(companyId, sedeId);
     return res.json(stylists);
   }
 
@@ -59,14 +69,34 @@ export class AuthController {
   }
 
   async ListProducts(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId y sedeId son obligatorios'
+      });
+    }
     const services = await Container.create(req.dbClient!);
-    const products = await services.listProduct.execute();
+    const products = await services.listProduct.execute(companyId, sedeId);
     return res.json(products);
   }
 
   async ListServices(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId y sedeId son obligatorios'
+      });
+    }
     const services = await Container.create(req.dbClient!);
-    const service = await services.listService.execute();
+    const service = await services.listService.execute(companyId, sedeId);
     return res.json(service);
   }
 

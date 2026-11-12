@@ -7,8 +7,8 @@ export class ListStylistUseCase {
         private readonly stylistPort: StylistRepositoryPort,
     ) { }
 
-    async execute(): Promise<StylistResponse[]> {
-        const res = await this.stylistPort.list();
+    async execute(companyId: string, sedeId: string): Promise<StylistResponse[]> {
+        const res = await this.stylistPort.list(companyId, sedeId);
         return res;
     }
 

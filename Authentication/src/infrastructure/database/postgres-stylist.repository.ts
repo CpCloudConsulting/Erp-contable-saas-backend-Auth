@@ -25,9 +25,10 @@ export class PostgresStylistRepository implements StylistRepositoryPort {
     return result.rows[0]?.stylist_id != null;
   }
 
-  async list(): Promise<StylistResponse[]> {
-    const query = 'SELECT * FROM stylists';
-    const result = await this.client.query(query);
+  async list(companyId: string, sedeId: string): Promise<StylistResponse[]> {
+    const query = 'SELECT * FROM core.list_stylists_by_sede($1, $2)';
+    const result = await this.client.query(query, [companyId, sedeId]);
+
     return result.rows.map((row) => ({
       id: row.id,
       name: row.name,
