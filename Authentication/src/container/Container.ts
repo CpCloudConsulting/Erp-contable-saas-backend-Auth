@@ -32,6 +32,8 @@ import { PostgresCoreRepository } from "../infrastructure/database/postgres-core
 import { FindTenantUseCase } from "../application/use-cases/tenant/find-tenat.usecase";
 import { PostgresLocationRepository } from "../infrastructure/database/postgres-locations.repository";
 import { ListLocationsUseCase } from "../application/use-cases/locations/list-locations.usecase";
+import { GetDashboardUseCase } from "../application/use-cases/dashboard/get-dashboard.usecase";
+import { PostgresDashboardRepository } from "../infrastructure/database/postgres-dashboard.repository";
 
 
 export class Container {
@@ -43,6 +45,7 @@ export class Container {
   private readonly serviceRepository: PostgresServiceRepository;
   private readonly locationRepository: PostgresLocationRepository;
   private readonly saleRepository: PostgresSaleRepository;
+  private readonly dashboardRepository: PostgresDashboardRepository;
 
   private readonly passwordService: BcryptPasswordService;
   private readonly tokenService: JwtTokenService;
@@ -62,6 +65,7 @@ export class Container {
   public readonly createSale: CreateSaleUseCase;
   public readonly getTenant: FindTenantUseCase;
   public readonly listLocations: ListLocationsUseCase;
+  public readonly getDashboard: GetDashboardUseCase;
 
 
   private constructor(
@@ -77,6 +81,7 @@ export class Container {
     this.serviceRepository = new PostgresServiceRepository(client);
     this.saleRepository = new PostgresSaleRepository(client);
     this.locationRepository = new PostgresLocationRepository(client);
+    this.dashboardRepository = new PostgresDashboardRepository(client);
 
     // Servicios
     this.passwordService = new BcryptPasswordService();
@@ -142,6 +147,10 @@ export class Container {
 
     this.listLocations = new ListLocationsUseCase(
       this.locationRepository,
+    );
+
+    this.getDashboard = new GetDashboardUseCase(
+      this.dashboardRepository,
     );
 
   }

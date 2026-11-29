@@ -130,4 +130,19 @@ export class AuthController {
     return res.json(locations);
   }
 
+  async GetDashboard(req: Request, res: Response) {
+    const { sedeId } = req.query;
+    if (
+      typeof sedeId !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'sedeId es obligatorio'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const service = await services.getDashboard.execute(sedeId);
+    return res.json(service);
+  }
+
 }

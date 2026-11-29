@@ -20,5 +20,5 @@ router.post("/products", authenticate, requirePermission("PRODUCTS_CREATE"), con
 router.get("/products", authenticate, requirePermission("PRODUCTS_READ"), controller.ListProducts.bind(controller));
 router.post("/sales", authenticate, requirePermission("SALES_CREATE"), controller.CreateSale.bind(controller));
 router.get("/locations", authenticate, requirePermission("SALES_CREATE"), controller.ListLocations.bind(controller));
-
+router.get("/dashboard", authenticate, requirePermission("PRODUCTS_READ"), controller.GetDashboard.bind(controller));
 export default router;
