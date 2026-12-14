@@ -1,14 +1,16 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { VerifyActiveUserUseCase } from '../../application/use-cases/user/verify-active-user.usecase.js';
 import { CatalogErrors } from '../../shared/errors/CatalogErrors.js';
 import { Users } from '../../domain/models/login.models.js';
+import { JwtSecretProvider } from '../security/jwt-secret.js';
 
 export interface AuthRequest extends Request {
   user?: Users;
 }
 
 export function createAuthenticate() {
+  const secretProvider = new JwtSecretProvider();
+  let secretPromise: Promise<string> | null = null;
 
   return async function authenticate(
     req: AuthRequest,
@@ -17,7 +19,7 @@ export function createAuthenticate() {
   ): Promise<void> {
 
     const header = req.headers.authorization;
-
+    
     if (!header?.startsWith('Bearer ')) {
       throw CatalogErrors.UNAUTHORIZED('Token requerido');
     }
@@ -26,20 +28,17 @@ export function createAuthenticate() {
     let payload: Users;
 
     try {
+      secretPromise ??= secretProvider.getSecret();
+      const  secret = await secretPromise;
 
       payload = jwt.verify(
         token,
-        process.env.JWT_SECRET!
+        secret
       ) as Users;
 
-    } catch {
-
+    } catch (err) {
       throw CatalogErrors.TOKEN_EXPIRED();
     }
-
-    /*if (!await verifyActiveUser.execute(payload.id)) {
-      throw CatalogErrors.USER_INACTIVE();
-    }*/
 
     req.user = payload;
 

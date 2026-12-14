@@ -131,17 +131,18 @@ export class AuthController {
   }
 
   async GetDashboard(req: Request, res: Response) {
-    const { sedeId } = req.query;
+    const { companyId, sedeId } = req.query;
     if (
+      typeof companyId !== 'string' ||
       typeof sedeId !== 'string'
     ) {
       return res.status(400).json({
         success: false,
-        message: 'sedeId es obligatorio'
+        message: 'companyId y sedeId son obligatorios'
       });
     }
     const services = await Container.create(req.dbClient!);
-    const service = await services.getDashboard.execute(sedeId);
+    const service = await services.getDashboard.execute(companyId, sedeId);
     return res.json(service);
   }
 

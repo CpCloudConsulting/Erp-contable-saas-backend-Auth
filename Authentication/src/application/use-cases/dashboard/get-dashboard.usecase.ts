@@ -6,31 +6,31 @@ export class GetDashboardUseCase {
     private readonly dashboardRepository: DashboardRepositoryPort
   ) {}
 
-  async execute(sedeId: string) {
+  async execute(companyId: string, sedeId: string) {
 
     const [
       summary,
       salesChart,
-      //nextAppointments,
-      //birthdays,
+      birthdays,
       topProducts,
-      paymentChart
+      paymentChart,
+      //nextAppointments
     ] = await Promise.all([
-      this.dashboardRepository.getSummary(sedeId),
-      this.dashboardRepository.getSalesChart(sedeId),
-      //this.dashboardRepository.getNextAppointments(sedeId),
-      //this.dashboardRepository.getBirthdays(sedeId),
-      this.dashboardRepository.getTopProducts(sedeId),
-      this.dashboardRepository.getPaymentChart(sedeId)
+      this.dashboardRepository.getSummary(companyId, sedeId),
+      this.dashboardRepository.getSalesChart(companyId, sedeId),
+      this.dashboardRepository.getBirthdays(companyId),
+      this.dashboardRepository.getTopProducts(companyId, sedeId),
+      this.dashboardRepository.getPaymentChart(companyId, sedeId),
+      //this.dashboardRepository.getNextAppointments(companyId, sedeId)
     ]);
 
     return {
       summary,
       salesChart,
-      //nextAppointments,
-      //birthdays,
+      birthdays,
       topProducts,
-      paymentChart
+      paymentChart,
+      //nextAppointments
     };
   }
 }
