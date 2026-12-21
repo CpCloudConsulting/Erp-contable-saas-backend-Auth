@@ -34,6 +34,11 @@ import { PostgresLocationRepository } from "../infrastructure/database/postgres-
 import { ListLocationsUseCase } from "../application/use-cases/locations/list-locations.usecase";
 import { GetDashboardUseCase } from "../application/use-cases/dashboard/get-dashboard.usecase";
 import { PostgresDashboardRepository } from "../infrastructure/database/postgres-dashboard.repository";
+import { GetStylistEarningsDailyUseCase } from "../application/use-cases/stylist/get-stylist-earning-daily.usecase";
+import { GetStylistEarningsByIdUseCase } from "../application/use-cases/stylist/get-stylist-earning-id.usecase";
+import { CreateStylistBonusUseCase } from "../application/use-cases/stylist/create-stylist-bonus.usecase";
+import { CreateStylistCreditNoteUseCase } from "../application/use-cases/stylist/create-stylist-credit-note.usecase";
+import { CreateStylistPaymentUseCase } from "../application/use-cases/stylist/create-stylist-payment.usecase";
 
 
 export class Container {
@@ -66,6 +71,11 @@ export class Container {
   public readonly getTenant: FindTenantUseCase;
   public readonly listLocations: ListLocationsUseCase;
   public readonly getDashboard: GetDashboardUseCase;
+  public readonly getStylistEarningsDaily: GetStylistEarningsDailyUseCase;
+  public readonly getStylistEarningsById: GetStylistEarningsByIdUseCase;
+  public readonly createStylistBonus: CreateStylistBonusUseCase;
+  public readonly createStylistCreditNote: CreateStylistCreditNoteUseCase;
+  public readonly createStylistPayment: CreateStylistPaymentUseCase;
 
 
   private constructor(
@@ -152,6 +162,27 @@ export class Container {
     this.getDashboard = new GetDashboardUseCase(
       this.dashboardRepository,
     );
+
+    this.getStylistEarningsDaily = new GetStylistEarningsDailyUseCase(
+      this.stylistRepository,
+    );
+
+    this.getStylistEarningsById = new GetStylistEarningsByIdUseCase(
+      this.stylistRepository,
+    );
+
+    this.createStylistBonus = new CreateStylistBonusUseCase(
+      this.stylistRepository,
+    );
+
+    this.createStylistCreditNote = new CreateStylistCreditNoteUseCase(
+      this.stylistRepository,
+    );
+
+    this.createStylistPayment = new CreateStylistPaymentUseCase(
+      this.stylistRepository,
+    );
+
 
   }
 

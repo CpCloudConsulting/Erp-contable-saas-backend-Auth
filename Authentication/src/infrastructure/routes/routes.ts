@@ -21,4 +21,11 @@ router.get("/products", authenticate, requirePermission("PRODUCTS_READ"), contro
 router.post("/sales", authenticate, requirePermission("SALES_CREATE"), controller.CreateSale.bind(controller));
 router.get("/locations", authenticate, requirePermission("SALES_CREATE"), controller.ListLocations.bind(controller));
 router.get("/dashboard", authenticate, requirePermission("PRODUCTS_READ"), controller.GetDashboard.bind(controller));
+
+router.get("/stylist-earnings/daily/:date", authenticate, requirePermission("STYLISTS_READ"), controller.GetStylistEarningsDaily.bind(controller));
+router.get("/stylist-earnings/:id/:date", authenticate, requirePermission("STYLISTS_READ"), controller.GetStylistEarningsById.bind(controller));
+router.post("/stylist-bonuses", authenticate, requirePermission("STYLISTS_CREATE"), controller.CreateStylistBonus.bind(controller));
+router.post("/stylist-credit-notes", authenticate, requirePermission("STYLISTS_CREATE"), controller.CreateStylistCreditNote.bind(controller));
+router.post("/stylist-payments", authenticate, requirePermission("STYLISTS_CREATE"), controller.CreateStylistPayment.bind(controller));
+
 export default router;

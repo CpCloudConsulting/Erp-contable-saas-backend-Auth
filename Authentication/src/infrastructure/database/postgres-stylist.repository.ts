@@ -1,5 +1,15 @@
 
-import { StylistRequest, StylistResponse } from "../../domain/models/stylist.models";
+import { 
+  Bonus, 
+  BonusRequest, 
+  CreditNote, 
+  CreditNoteRequest, 
+  Payment,
+  PaymentRequest,
+  StylistEarningsByIdResponse, 
+  StylistEarningsDailyResponse, 
+  StylistRequest, 
+  StylistResponse } from "../../domain/models/stylist.models";
 import { StylistRepositoryPort } from "../../domain/ports/stylist-repository.port";
 import { PoolClient } from "pg";
 
@@ -9,8 +19,52 @@ export class PostgresStylistRepository implements StylistRepositoryPort {
     private readonly client: PoolClient
   ) { }
 
-  findByDocumentId(DocumentId: string): Promise<StylistResponse> {
-    throw new Error("Method not implemented.");
+  async getEarningsDaily(companyId: string, sedeId: string, date: string): Promise<StylistEarningsDailyResponse> {
+    const query = 'SELECT * FROM core.get_stylist_earnings_daily($1, $2, $3)';
+    const result = await this.client.query(query, [companyId, sedeId, date]);
+    return result.rows[0].get_stylist_earnings_daily as StylistEarningsDailyResponse;
+  }
+
+  async getEarningsById(companyId: string, sedeId: string, date: string, id: string): Promise<StylistEarningsByIdResponse> {
+    const query = 'SELECT * FROM core.get_stylist_earnings_by_id($1, $2, $3, $4)';
+    const result = await this.client.query(query, [companyId, sedeId, date, id]);
+    return result.rows[0].get_stylist_earnings_by_id as StylistEarningsByIdResponse;
+  }
+
+  async createBonus(companyId: string, sedeId: string, data: BonusRequest): Promise<Bonus> {
+    const query = 'SELECT * FROM core.create_stylist_bonus($1, $2, $3::jsonb)';
+    const result = await this.client.query(query, [companyId, sedeId, JSON.stringify(data)]);
+    return result.rows[0] as Bonus;
+  }
+
+  async createCreditNote(companyId: string, sedeId: string, data: CreditNoteRequest): Promise<CreditNote> {
+    const query = 'SELECT * FROM core.create_stylist_credit_note($1, $2, $3::jsonb)';
+    const result = await this.client.query(query, [companyId, sedeId, JSON.stringify(data)]);
+    return result.rows[0] as CreditNote;
+  }
+
+  async createPayment(companyId: string, sedeId: string, data: PaymentRequest): Promise<Payment> {
+    const query = 'SELECT * FROM core.create_stylist_payment($1, $2, $3::jsonb)';
+    const result = await this.client.query(query, [companyId, sedeId, JSON.stringify(data)]);
+    return result.rows[0] as Payment;
+  }
+
+  async findByDocumentId(DocumentId: string): Promise<StylistResponse> {
+    const query = 'SELECT * FROM stylists WHERE document_id = $1 LIMIT 1';
+    const result = await this.client.query(query, [DocumentId]);
+    const row = result.rows[0];
+    if (!row) {
+      throw new Error('Stylist not found');
+    }
+    return {
+      id: row.id,
+      name: row.name,
+      phone: row.phone,
+      email: row.email,
+      specialty: row.specialty,
+      commission: Number(row.commission_percentage),
+      active: row.active,
+    };
   }
 
   async findByEmail(email: string): Promise<boolean> {

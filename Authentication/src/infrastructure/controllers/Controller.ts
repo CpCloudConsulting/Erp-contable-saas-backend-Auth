@@ -146,4 +146,105 @@ export class AuthController {
     return res.json(service);
   }
 
+  
+async GetStylistEarningsDaily(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const { date } = req.params;
+
+    console.log('Campos ingresados:', companyId, sedeId, date);
+
+    if (
+        typeof companyId !== 'string' ||
+        typeof sedeId !== 'string' ||
+        typeof date !== 'string'
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: 'companyId, sedeId y date son obligatorios'
+        });
+    }
+
+    const services = await Container.create(req.dbClient!);
+
+    const service = await services.getStylistEarningsDaily.execute(
+        companyId,
+        sedeId,
+        date
+    );
+
+    return res.json(service);
+}
+
+
+  async GetStylistEarningsById(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const { id, date } = req.params;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' ||
+      typeof date !== 'string' ||
+      typeof id !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId, sedeId, date y id son obligatorios'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const service = await services.getStylistEarningsById.execute(companyId, sedeId, id, date);
+    return res.json(service);
+  }
+
+  async CreateStylistBonus(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const body = req.body;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' 
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId y sedeId  son obligatorios'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const bonus = await services.createStylistBonus.execute(companyId, sedeId, body);
+    return res.json(bonus);
+  }
+
+  async CreateStylistCreditNote(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const body = req.body;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' 
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId y sedeId  son obligatorios'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const bonus = await services.createStylistCreditNote.execute(companyId, sedeId, body);
+    return res.json(bonus);
+  }
+
+  async CreateStylistPayment(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const body = req.body;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' 
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId y sedeId  son obligatorios'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const payment = await services.createStylistPayment.execute(companyId, sedeId, body);
+    return res.json(payment);
+  }
+
+
 }
