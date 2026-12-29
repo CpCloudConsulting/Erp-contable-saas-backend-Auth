@@ -47,4 +47,31 @@ export class PostgresClientRepository implements ClientRepositoryPort {
     return result.rows[0].count > 0;
   }
 
+  async findById(companyId: string, sedeId: string, id: string): Promise<ClientResponse> {
+    const query = 'SELECT * FROM core.get_client_by_id($1, $2, $3)';
+    const result = await this.client.query(query, [companyId, sedeId, id]);
+    const row = result.rows[0]?.get_client_by_id;
+
+    if (!row) {
+      throw new Error("Client not found");
+    }
+
+    return {
+      id: row.id,
+      name: row.name,
+      lastName: row.last_name,
+      secondLastName: row.second_last_name,
+      birthDate: row.birth_date,
+      gender: row.gender,
+      maritalStatus: row.marital_status,
+      mobilePhone: row.mobile,
+      phone: row.phone,
+      email: row.email,
+      address: row.address,
+      notes: row.notes,
+      clientSince: row.client_since,
+      active: row.active,
+    };
+  }
+
 }

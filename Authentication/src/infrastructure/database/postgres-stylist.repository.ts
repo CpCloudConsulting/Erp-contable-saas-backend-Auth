@@ -1,15 +1,16 @@
 
-import { 
-  Bonus, 
-  BonusRequest, 
-  CreditNote, 
-  CreditNoteRequest, 
+import {
+  Bonus,
+  BonusRequest,
+  CreditNote,
+  CreditNoteRequest,
   Payment,
   PaymentRequest,
-  StylistEarningsByIdResponse, 
-  StylistEarningsDailyResponse, 
-  StylistRequest, 
-  StylistResponse } from "../../domain/models/stylist.models";
+  StylistEarningsByIdResponse,
+  StylistEarningsDailyResponse,
+  StylistRequest,
+  StylistResponse
+} from "../../domain/models/stylist.models";
 import { StylistRepositoryPort } from "../../domain/ports/stylist-repository.port";
 import { PoolClient } from "pg";
 
@@ -34,19 +35,19 @@ export class PostgresStylistRepository implements StylistRepositoryPort {
   async createBonus(companyId: string, sedeId: string, data: BonusRequest): Promise<Bonus> {
     const query = 'SELECT * FROM core.create_stylist_bonus($1, $2, $3::jsonb)';
     const result = await this.client.query(query, [companyId, sedeId, JSON.stringify(data)]);
-    return result.rows[0] as Bonus;
+    return result.rows[0].create_stylist_bonus as Bonus;
   }
 
   async createCreditNote(companyId: string, sedeId: string, data: CreditNoteRequest): Promise<CreditNote> {
     const query = 'SELECT * FROM core.create_stylist_credit_note($1, $2, $3::jsonb)';
     const result = await this.client.query(query, [companyId, sedeId, JSON.stringify(data)]);
-    return result.rows[0] as CreditNote;
+    return result.rows[0].create_stylist_credit_note as CreditNote;
   }
 
   async createPayment(companyId: string, sedeId: string, data: PaymentRequest): Promise<Payment> {
     const query = 'SELECT * FROM core.create_stylist_payment($1, $2, $3::jsonb)';
     const result = await this.client.query(query, [companyId, sedeId, JSON.stringify(data)]);
-    return result.rows[0] as Payment;
+    return result.rows[0].create_stylist_payment as Payment;
   }
 
   async findByDocumentId(DocumentId: string): Promise<StylistResponse> {
@@ -93,5 +94,39 @@ export class PostgresStylistRepository implements StylistRepositoryPort {
       active: row.active,
     }));
   }
+
+  async findById(
+    companyId: string,
+    sedeId: string,
+    id: string
+  ): Promise<StylistResponse> {
+
+    const query = `
+    SELECT core.get_stylist_by_id($1, $2, $3) AS stylist
+  `;
+
+    const result = await this.client.query(query, [
+      companyId,
+      sedeId,
+      id
+    ]);
+
+    const stylist = result.rows[0]?.stylist;
+
+    if (!stylist) {
+      throw new Error('Stylist not found');
+    }
+
+    return {
+      id: stylist.id,
+      name: stylist.name,
+      phone: stylist.phone,
+      email: stylist.email,
+      specialty: stylist.specialty,
+      commission: Number(stylist.commission_percentage),
+      active: stylist.active
+    };
+  }
+
 
 }

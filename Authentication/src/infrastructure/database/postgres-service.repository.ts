@@ -30,24 +30,37 @@ export class PostgresServiceRepository implements ServicesRepositoryPort {
     return result.rows[0]?.service_id != null;
   }
 
-  async findById(id: string): Promise<ServicesResponse | null> {
-    const query = 'SELECT * FROM services WHERE id = $1';
-    const result = await this.client.query(query, [id]);
+  async findById(
+  companyId: string,
+  sedeId: string,
+  id: string
+): Promise<ServicesResponse> {
 
-    if (result.rows.length === 0) {
-      return null;
-    }
+  const query = `
+    SELECT core.get_service_by_id($1, $2, $3) AS service
+  `;
 
-    const row = result.rows[0];
-    return {
-      id: row.id,
-      name: row.name,
-      description: row.description,
-      durationMinutes: Number(row.duration_minutes),
-      price: Number(row.price),
-      commission: Number(row.commission),
-      active: row.active
-    };
+  const result = await this.client.query(query, [
+    companyId,
+    sedeId,
+    id
+  ]);
+
+  const service = result.rows[0]?.service;
+
+  if (!service) {
+    throw new Error('Service not found');
   }
+
+  return {
+    id: service.id,
+    name: service.name,
+    description: service.description,
+    durationMinutes: Number(service.durationMinutes),
+    commission: Number(service.commission),
+    price: Number(service.price),
+    active: service.active,
+  };
+}
 
 }

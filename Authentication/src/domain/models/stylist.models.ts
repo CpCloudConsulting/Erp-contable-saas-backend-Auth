@@ -100,7 +100,8 @@ export interface PaymentRequest {
 }
 
 export interface PaymentDetail {
-    earningId: string,
+    earning_id: string,
+    type: string,
     amount: number
 }
 

@@ -21,4 +21,5 @@ export interface StylistRepositoryPort {
   createBonus(companyId: string, sedeId: string, data: BonusRequest): Promise<Bonus>;
   createCreditNote(companyId: string, sedeId: string, data: CreditNoteRequest): Promise<CreditNote>;
   createPayment(companyId: string, sedeId: string, data: PaymentRequest): Promise<Payment>;
+  findById(companyId: string, sedeId: string, id: string): Promise<StylistResponse>;
 }

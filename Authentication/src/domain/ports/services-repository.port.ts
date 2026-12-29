@@ -4,5 +4,5 @@ export interface ServicesRepositoryPort {
 
   create(client: ServicesRequest): Promise<boolean>;
   list(companyId: string, sedeId: string): Promise<ServicesResponse[]>;
-  findById(Id: string): Promise<ServicesResponse | null>;
+  findById(companyId: string, sedeId: string, id: string): Promise<ServicesResponse>;
 }

@@ -49,9 +49,75 @@ export class AuthController {
   }
 
   async StylistById(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const { id } = req.params;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' ||
+      typeof id !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId, sedeId y id son obligatorios'
+      });
+    }
     const services = await Container.create(req.dbClient!);
-    const stylist = await services.StylistById.execute();
+    const stylist = await services.getStylistById.execute(companyId, sedeId, id);
     return res.json(stylist);
+  }
+
+  async ProductById(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const { id } = req.params;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' ||
+      typeof id !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId, sedeId y id son obligatorios'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const product = await services.getProductById.execute(companyId, sedeId, id);
+    return res.json(product);
+  }
+
+  async ServiceById(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const { id } = req.params;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' ||
+      typeof id !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId, sedeId y id son obligatorios'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const service = await services.getServiceById.execute(companyId, sedeId, id);
+    return res.json(service);
+  }
+
+  async ClientById(req: Request, res: Response) {
+    const { companyId, sedeId } = req.query;
+    const { id } = req.params;
+    if (
+      typeof companyId !== 'string' ||
+      typeof sedeId !== 'string' ||
+      typeof id !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'companyId, sedeId y id son obligatorios'
+      });
+    }
+    const services = await Container.create(req.dbClient!);
+    const client = await services.getClientById.execute(companyId, sedeId, id);
+    return res.json(client);
   }
 
   async CreateServices(req: Request, res: Response) {

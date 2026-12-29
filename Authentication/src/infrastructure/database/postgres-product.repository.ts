@@ -10,7 +10,7 @@ export class PostgresProductRepository implements ProductRepositoryPort {
 
   async list(companyId: string, sedeId: string): Promise<ProductResponse[]> {
     const query = 'SELECT * FROM core.list_products_by_sede($1, $2)';
-    const result = await this.client.query(query, [companyId,sedeId]);
+    const result = await this.client.query(query, [companyId, sedeId]);
 
     return result.rows.map((row) => ({
       id: row.id,
@@ -35,29 +35,42 @@ export class PostgresProductRepository implements ProductRepositoryPort {
     return result.rows[0]?.product_id != null;
   }
 
-  async findById(docId: string): Promise<ProductResponse | null> {
-    const query = 'SELECT * FROM products WHERE id = $1';
-    const result = await this.client.query(query, [docId]);
+  async findById(
+    companyId: string,
+    sedeId: string,
+    id: string
+  ): Promise<ProductResponse> {
 
-    if (result.rows.length === 0) {
-      return null;
+    const query = `
+    SELECT core.get_product_by_id($1, $2, $3) AS product
+  `;
+
+    const result = await this.client.query(query, [
+      companyId,
+      sedeId,
+      id
+    ]);
+
+    const product = result.rows[0]?.product;
+
+    if (!product) {
+      throw new Error('Product not found');
     }
 
-    const row = result.rows[0];
     return {
-      id: row.id,
-      name: row.name,
-      sku: row.sku,
-      barcode: row.barcode,
-      description: row.description,
-      category: row.category,
-      brand: row.brand,
-      purchasePrice: Number(row.purchase_price),
-      salePrice: Number(row.sale_price),
-      stock: Number(row.stock),
-      minimumStock: Number(row.minimum_stock),
-      unit: row.unit,
-      active: row.active,
+      id: product.id,
+      name: product.name,
+      sku: product.sku,
+      barcode: product.barcode,
+      description: product.description,
+      category: product.category,
+      brand: product.brand,
+      purchasePrice: Number(product.purchase_price ?? 0),
+      salePrice: Number(product.sale_price ?? 0),
+      stock: Number(product.stock ?? 0),
+      minimumStock: Number(product.minimum_stock ?? 0),
+      unit: product.unit,
+      active: product.active,
     };
   }
 

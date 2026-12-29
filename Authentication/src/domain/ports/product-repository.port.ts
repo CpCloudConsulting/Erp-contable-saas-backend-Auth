@@ -4,5 +4,5 @@ export interface ProductRepositoryPort {
 
   create(client: ProductRequest): Promise<boolean>;
   list(companyId: string, sedeId: string): Promise<ProductResponse[]>;
-  findById(Id: string): Promise<ProductResponse | null>;
+  findById(companyId: string, sedeId: string, id: string): Promise<ProductResponse>;
 }

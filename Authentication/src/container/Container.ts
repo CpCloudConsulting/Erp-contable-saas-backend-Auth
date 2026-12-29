@@ -2,32 +2,24 @@ import { PoolClient } from "pg";
 
 import { PostgresUserRepository } from "../infrastructure/database/postgres-user.repository";
 import { LoginUseCase } from "../application/use-cases/login/login.usecase";
-
 import { BcryptPasswordService } from "../infrastructure/security/bcrypt-password.service";
 import { JwtTokenService } from "../infrastructure/security/jwt-token.service";
 import { JwtSecretProvider } from "../infrastructure/security/jwt-secret";
-
 import { CreateUserUseCase } from "../application/use-cases/user/create.usecase";
-
 import { CreateClientUseCase } from "../application/use-cases/clients/create-client.usecase";
 import { ListClientUseCase } from "../application/use-cases/clients/list-client.usecase";
 import { PostgresClientRepository } from "../infrastructure/database/postgres-client.repository";
-
 import { CreateStylistUseCase } from "../application/use-cases/stylist/create-stylist.usecase";
 import { ListStylistUseCase } from "../application/use-cases/stylist/list-stylist.usecase";
 import { PostgresStylistRepository } from "../infrastructure/database/postgres-stylist.repository";
-
 import { PostgresProductRepository } from "../infrastructure/database/postgres-product.repository";
 import { CreateProductUseCase } from "../application/use-cases/products/create-product.usecase";
 import { ListProductUseCase } from "../application/use-cases/products/list-product.usecase";
-
 import { PostgresServiceRepository } from "../infrastructure/database/postgres-service.repository";
 import { CreateServicesUseCase } from "../application/use-cases/services/create-services.usecase";
 import { ListServicesUseCase } from "../application/use-cases/services/list-services.usecase";
-
 import { CreateSaleUseCase } from "../application/use-cases/sale/create-sale.usecase";
 import { PostgresSaleRepository } from "../infrastructure/database/postgres-sale.repository";
-
 import { PostgresCoreRepository } from "../infrastructure/database/postgres-core.repository";
 import { FindTenantUseCase } from "../application/use-cases/tenant/find-tenat.usecase";
 import { PostgresLocationRepository } from "../infrastructure/database/postgres-locations.repository";
@@ -39,6 +31,10 @@ import { GetStylistEarningsByIdUseCase } from "../application/use-cases/stylist/
 import { CreateStylistBonusUseCase } from "../application/use-cases/stylist/create-stylist-bonus.usecase";
 import { CreateStylistCreditNoteUseCase } from "../application/use-cases/stylist/create-stylist-credit-note.usecase";
 import { CreateStylistPaymentUseCase } from "../application/use-cases/stylist/create-stylist-payment.usecase";
+import { GetStylistByIdUseCase } from "../application/use-cases/stylist/get-stylist-by-id.usecase";
+import { GetProductByIdUseCase } from "../application/use-cases/products/get-product-by-id.usecase";
+import { GetClientByIdUseCase } from "../application/use-cases/clients/get-client-by-id.usecase";
+import { GetServiceByIdUseCase } from "../application/use-cases/services/get-service-by-id.usecase";
 
 
 export class Container {
@@ -76,6 +72,11 @@ export class Container {
   public readonly createStylistBonus: CreateStylistBonusUseCase;
   public readonly createStylistCreditNote: CreateStylistCreditNoteUseCase;
   public readonly createStylistPayment: CreateStylistPaymentUseCase;
+  public readonly getStylistById: GetStylistByIdUseCase;
+  public readonly getProductById: GetProductByIdUseCase;
+  public readonly getClientById: GetClientByIdUseCase;
+  public readonly getServiceById: GetServiceByIdUseCase;
+
 
 
   private constructor(
@@ -135,7 +136,15 @@ export class Container {
       this.productRepository,
     );
 
+    this.getProductById = new GetProductByIdUseCase(
+      this.productRepository,
+    );
+
     this.createService = new CreateServicesUseCase(
+      this.serviceRepository,
+    );
+
+    this.getServiceById = new GetServiceByIdUseCase(
       this.serviceRepository,
     );
 
@@ -146,6 +155,11 @@ export class Container {
     this.listClients = new ListClientUseCase(
       this.clientRepository,
     );
+
+    this.getClientById = new GetClientByIdUseCase(
+      this.clientRepository,
+    );
+
 
     this.createSale = new CreateSaleUseCase(
       this.saleRepository,
@@ -183,6 +197,9 @@ export class Container {
       this.stylistRepository,
     );
 
+    this.getStylistById = new GetStylistByIdUseCase(
+      this.stylistRepository,
+    );
 
   }
 
