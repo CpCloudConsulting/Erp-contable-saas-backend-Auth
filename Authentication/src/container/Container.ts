@@ -35,6 +35,9 @@ import { GetStylistByIdUseCase } from "../application/use-cases/stylist/get-styl
 import { GetProductByIdUseCase } from "../application/use-cases/products/get-product-by-id.usecase";
 import { GetClientByIdUseCase } from "../application/use-cases/clients/get-client-by-id.usecase";
 import { GetServiceByIdUseCase } from "../application/use-cases/services/get-service-by-id.usecase";
+import { UpdateProductUseCase } from "../application/use-cases/products/update-product.usecase";
+import { UpdateServiceUseCase } from "../application/use-cases/services/update-service.usecase";
+import { UpdateStylistUseCase } from "../application/use-cases/stylist/update-stylist.usecase";
 
 
 export class Container {
@@ -76,6 +79,9 @@ export class Container {
   public readonly getProductById: GetProductByIdUseCase;
   public readonly getClientById: GetClientByIdUseCase;
   public readonly getServiceById: GetServiceByIdUseCase;
+  public readonly updatePoduct: UpdateProductUseCase;
+  public readonly updateService: UpdateServiceUseCase;
+  public readonly updateStylist: UpdateStylistUseCase;
 
 
 
@@ -108,25 +114,29 @@ export class Container {
       this.userRepository,
       this.passwordService,
       this.tokenService,
-      this.coreRepository,
+      this.coreRepository
     );
 
     this.user = new CreateUserUseCase(
       this.userRepository,
-      this.passwordService,
+      this.passwordService
     );
 
     this.client = new CreateClientUseCase(
-      this.clientRepository,
+      this.clientRepository
     );
 
     this.createStylist = new CreateStylistUseCase(
-      this.stylistRepository,
+      this.stylistRepository
     );
 
     this.listStylist = new ListStylistUseCase(
-      this.stylistRepository,
+      this.stylistRepository
     );
+
+    this.updateStylist = new UpdateStylistUseCase(
+      this.stylistRepository
+    )
 
     this.createProduct = new CreateProductUseCase(
       this.productRepository,
@@ -137,36 +147,44 @@ export class Container {
     );
 
     this.getProductById = new GetProductByIdUseCase(
-      this.productRepository,
+      this.productRepository
     );
 
+    this.updatePoduct = new UpdateProductUseCase(
+      this.productRepository
+    )
+
     this.createService = new CreateServicesUseCase(
-      this.serviceRepository,
+      this.serviceRepository
     );
 
     this.getServiceById = new GetServiceByIdUseCase(
-      this.serviceRepository,
+      this.serviceRepository
     );
 
     this.listService = new ListServicesUseCase(
-      this.serviceRepository,
+      this.serviceRepository
+    );
+
+    this.updateService = new UpdateServiceUseCase(
+      this.serviceRepository
     );
 
     this.listClients = new ListClientUseCase(
-      this.clientRepository,
+      this.clientRepository
     );
 
     this.getClientById = new GetClientByIdUseCase(
-      this.clientRepository,
+      this.clientRepository
     );
 
 
     this.createSale = new CreateSaleUseCase(
-      this.saleRepository,
+      this.saleRepository
     );
 
     this.getTenant = new FindTenantUseCase(
-      this.coreRepository,
+      this.coreRepository
     );
 
     this.listLocations = new ListLocationsUseCase(

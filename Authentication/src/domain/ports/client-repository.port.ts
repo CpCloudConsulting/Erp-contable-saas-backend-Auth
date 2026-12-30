@@ -7,5 +7,5 @@ export interface ClientRepositoryPort {
   create(client: ClientRequest): Promise<boolean>;
   findByDocumentId(DocumentId: string): Promise<boolean>;
   list(): Promise<ClientResponse[]>;
-  findById(companyId: string, sedeId: string, id: string): Promise<ClientResponse>;
+  findById(companyId: string,  id: string): Promise<ClientResponse>;
 }

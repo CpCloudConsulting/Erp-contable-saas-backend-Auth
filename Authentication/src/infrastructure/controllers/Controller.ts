@@ -66,6 +66,35 @@ export class AuthController {
     return res.json(stylist);
   }
 
+  async UpdateStylist(req: Request, res: Response) {
+  const { companyId, sedeId } = req.query;
+  const body = req.body;
+
+  if (
+    typeof companyId !== 'string' ||
+    typeof sedeId !== 'string' ||
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: 'companyId, sedeId y un objeto de actualización son obligatorios'
+    });
+  }
+
+  if (!body.id || typeof body.id !== 'string') {
+    return res.status(400).json({
+      success: false,
+      message: 'El identificador del estilista es obligatorio'
+    });
+  }
+
+  const services = await Container.create(req.dbClient!);
+  const stylist = await services.updateStylist.execute(companyId, sedeId, body);
+  return res.json(stylist);
+}
+
   async ProductById(req: Request, res: Response) {
     const { companyId, sedeId } = req.query;
     const { id } = req.params;
@@ -83,6 +112,35 @@ export class AuthController {
     const product = await services.getProductById.execute(companyId, sedeId, id);
     return res.json(product);
   }
+
+  async UpdateProduct(req: Request, res: Response) {
+  const { companyId, sedeId } = req.query;
+  const body = req.body;
+
+  if (
+    typeof companyId !== 'string' ||
+    typeof sedeId !== 'string' ||
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: 'companyId, sedeId y un objeto de actualización son obligatorios'
+    });
+  }
+
+  if (!body.id || typeof body.id !== 'string') {
+    return res.status(400).json({
+      success: false,
+      message: 'El identificador del producto es obligatorio'
+    });
+  }
+
+  const services = await Container.create(req.dbClient!);
+  const product = await services.updatePoduct.execute(companyId, sedeId, body);
+  return res.json(product);
+}
 
   async ServiceById(req: Request, res: Response) {
     const { companyId, sedeId } = req.query;
@@ -102,12 +160,40 @@ export class AuthController {
     return res.json(service);
   }
 
+  async UpdateService(req: Request, res: Response) {
+  const { companyId, sedeId } = req.query;
+  const body = req.body;
+
+  if (
+    typeof companyId !== 'string' ||
+    typeof sedeId !== 'string' ||
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: 'companyId, sedeId y un objeto de actualización son obligatorios'
+    });
+  }
+
+  if (!body.id || typeof body.id !== 'string') {
+    return res.status(400).json({
+      success: false,
+      message: 'El identificador del servicio es obligatorio'
+    });
+  }
+
+  const services = await Container.create(req.dbClient!);
+  const service = await services.updateService.execute(companyId, sedeId, body);
+  return res.json(service);
+}
+
   async ClientById(req: Request, res: Response) {
-    const { companyId, sedeId } = req.query;
+    const { companyId } = req.query;
     const { id } = req.params;
     if (
       typeof companyId !== 'string' ||
-      typeof sedeId !== 'string' ||
       typeof id !== 'string'
     ) {
       return res.status(400).json({
@@ -116,7 +202,7 @@ export class AuthController {
       });
     }
     const services = await Container.create(req.dbClient!);
-    const client = await services.getClientById.execute(companyId, sedeId, id);
+    const client = await services.getClientById.execute(companyId, id);
     return res.json(client);
   }
 

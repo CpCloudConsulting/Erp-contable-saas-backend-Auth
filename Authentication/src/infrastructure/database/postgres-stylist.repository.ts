@@ -9,7 +9,8 @@ import {
   StylistEarningsByIdResponse,
   StylistEarningsDailyResponse,
   StylistRequest,
-  StylistResponse
+  StylistResponse,
+  UpdateStylistRequest
 } from "../../domain/models/stylist.models";
 import { StylistRepositoryPort } from "../../domain/ports/stylist-repository.port";
 import { PoolClient } from "pg";
@@ -128,5 +129,24 @@ export class PostgresStylistRepository implements StylistRepositoryPort {
     };
   }
 
+  async updateStylist(companyId: string, sedeId: string, data: UpdateStylistRequest): Promise<StylistResponse> {
+    const query = `SELECT core.update_stylist_by_id($1, $2, $3) AS stylist`;
+    const result = await this.client.query(query, [companyId, sedeId, data]);
+    const stylist = result.rows[0]?.stylist;
+
+    if (!stylist) {
+      throw new Error('stylist not found');
+    }
+
+    return {
+      id: stylist.id,
+      name: stylist.name,
+      phone: stylist.phone,
+      email: stylist.email,
+      specialty: stylist.specialty,
+      commission: Number(stylist.commission),
+      active: stylist.active
+    };
+  }
 
 }

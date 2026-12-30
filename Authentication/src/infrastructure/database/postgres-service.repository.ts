@@ -1,6 +1,6 @@
 import { PoolClient } from "pg";
 import { ServicesRepositoryPort } from "../../domain/ports/services-repository.port";
-import { ServicesRequest, ServicesResponse } from "../../domain/models/services.models";
+import { ServicesRequest, ServicesResponse, UpdateServicesRequest } from "../../domain/models/services.models";
 
 export class PostgresServiceRepository implements ServicesRepositoryPort {
 
@@ -62,5 +62,27 @@ export class PostgresServiceRepository implements ServicesRepositoryPort {
     active: service.active,
   };
 }
+
+
+async updateService(companyId: string, sedeId: string, data: UpdateServicesRequest): Promise<ServicesResponse> {
+    const query = `SELECT core.update_service_by_id($1, $2, $3) AS service`;
+    const result = await this.client.query(query, [companyId, sedeId, data]);
+    const service = result.rows[0]?.service;
+
+    if (!service) {
+      throw new Error('service not found');
+    }
+
+    return {
+      id: service.id,
+      name: service.name,
+      description: service.description,
+      durationMinutes: service.duration,
+      price: service.price,
+      commission: service.commision,
+      active: service.active,
+    };
+  }
+
 
 }

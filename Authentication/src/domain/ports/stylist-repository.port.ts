@@ -8,7 +8,8 @@ import {
   StylistEarningsByIdResponse,
   StylistEarningsDailyResponse, 
   StylistRequest, 
-  StylistResponse } from "../models/stylist.models";
+  StylistResponse, 
+  UpdateStylistRequest} from "../models/stylist.models";
 
 export interface StylistRepositoryPort {
 
@@ -22,4 +23,5 @@ export interface StylistRepositoryPort {
   createCreditNote(companyId: string, sedeId: string, data: CreditNoteRequest): Promise<CreditNote>;
   createPayment(companyId: string, sedeId: string, data: PaymentRequest): Promise<Payment>;
   findById(companyId: string, sedeId: string, id: string): Promise<StylistResponse>;
+  updateStylist(companyId: string, sedeId: string, data: UpdateStylistRequest): Promise<StylistResponse>;
 }

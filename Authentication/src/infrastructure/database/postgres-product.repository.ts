@@ -1,6 +1,6 @@
 import { PoolClient } from "pg";
 import { ProductRepositoryPort } from "../../domain/ports/product-repository.port";
-import { ProductRequest, ProductResponse } from "../../domain/models/products.models";
+import { ProductRequest, ProductResponse, UpdateProductRequest } from "../../domain/models/products.models";
 
 export class PostgresProductRepository implements ProductRepositoryPort {
 
@@ -72,6 +72,33 @@ export class PostgresProductRepository implements ProductRepositoryPort {
       unit: product.unit,
       active: product.active,
     };
+  }
+
+  async updateProduct(companyId: string, sedeId: string, data: UpdateProductRequest): Promise<ProductResponse> {
+    const query = `SELECT core.update_product_by_id($1, $2, $3) AS product`;
+    const result = await this.client.query(query, [companyId, sedeId, data]);
+    const product = result.rows[0]?.product;
+
+    if (!product) {
+      throw new Error('Product not found');
+    }
+
+    return {
+      id: product.id,
+      name: product.name,
+      sku: product.sku,
+      barcode: product.barcode,
+      description: product.description,
+      category: product.category,
+      brand: product.brand,
+      purchasePrice: Number(product.purchase_price ?? 0),
+      salePrice: Number(product.sale_price ?? 0),
+      stock: Number(product.stock ?? 0),
+      minimumStock: Number(product.minimum_stock ?? 0),
+      unit: product.unit,
+      active: product.active,
+    };
+
   }
 
 }

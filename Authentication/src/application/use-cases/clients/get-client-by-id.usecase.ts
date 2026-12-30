@@ -7,8 +7,8 @@ export class GetClientByIdUseCase {
         private readonly clientPort: ClientRepositoryPort,
     ) { }
 
-    async execute(companyId: string, sedeId: string, id: string): Promise<ClientResponse> {
-        const res = await this.clientPort.findById(companyId, sedeId, id);
+    async execute(companyId: string, id: string): Promise<ClientResponse> {
+        const res = await this.clientPort.findById(companyId, id);
         return res;
     }
 

@@ -16,14 +16,17 @@ router.get("/client/:id", authenticate, requirePermission("CLIENTS_READ"), contr
 router.post("/stylist", authenticate, requirePermission("STYLISTS_CREATE"), controller.CreateStylist.bind(controller));
 router.get("/stylist", authenticate, requirePermission("STYLISTS_READ"), controller.ListStylist.bind(controller));
 router.get("/stylist/:id", authenticate, requirePermission("STYLISTS_READ"), controller.StylistById.bind(controller));
+router.put("/stylist/:id", authenticate, requirePermission("STYLISTS_UPDATE"), controller.UpdateStylist.bind(controller));
 
 router.post("/services", authenticate, requirePermission("SERVICES_CREATE"), controller.CreateServices.bind(controller));
 router.get("/services", authenticate, requirePermission("SERVICES_READ"), controller.ListServices.bind(controller));
 router.get("/service/:id", authenticate, requirePermission("SERVICES_READ"), controller.ServiceById.bind(controller));
+router.put("/service/:id", authenticate, requirePermission("SERVICES_UPDATE"), controller.UpdateService.bind(controller));
 
 router.post("/products", authenticate, requirePermission("PRODUCTS_CREATE"), controller.CreateProducts.bind(controller));
 router.get("/products", authenticate, requirePermission("PRODUCTS_READ"), controller.ListProducts.bind(controller));
 router.get("/product/:id", authenticate, requirePermission("PRODUCTS_READ"), controller.ProductById.bind(controller));
+router.put("/product/:id", authenticate, requirePermission("PRODUCTS_UPDATE"), controller.UpdateProduct.bind(controller));
 
 router.post("/sales", authenticate, requirePermission("SALES_CREATE"), controller.CreateSale.bind(controller));
 router.get("/locations", authenticate, requirePermission("SALES_CREATE"), controller.ListLocations.bind(controller));
